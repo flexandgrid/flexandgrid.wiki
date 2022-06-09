@@ -28,3 +28,69 @@
 - 이 이외에는 모두 p 태그로 처리됩니다.
 - 리스트는 두 칸 공백으로 depth를 인식합니다.
 - 현재 마크다운 파서가 이스케이프 문자를 인식하지 못하므로 가급적 맨 앞에서 `#`, `*` 등의 문자를 사용하지 않는 것을 권장합니다.
+
+# 예시
+![image](https://user-images.githubusercontent.com/67459853/172853977-463c9bad-104b-42bf-a40e-1fe5575bd096.png)
+```
+## 1.4. Flex의 특징
+
+Flex는 부모와 자식 태그가 필요하고, 부모 요소(`flex-container`)와 자식 요소(`flex-item`)에 적용하는 속성이 구분되어 있다. 이 때, 속성의 영향은 **컨테이너의 직계자식까지만 영향**을 준다는 특징이 있으니 주의해야 한다. `flex-container`에는 정렬 방식과 item의 배치 흐름을 정의하고, `flex-item`에는 크기, 속성, 순서를 정의한다.
+
+<br />
+
+- `flex-container`의 속성 : **flex-direction, flex-wrap, justify-content, align-items, align-content** 등
+- `flex-item`의 속성 : **flex, flex-grow, flex-shrink, flex-basis, align-self, order, z-index** 등
+
+|                 | 기본 속성 | 적용 대상                  |
+| --------------- | --------- | -------------------------- |
+| flex-direction  | row       | flex containers            |
+| justify-content | normal    | flex containers            |
+| align-items     | normal    | all elements               |
+| align-content   | normal    | multi-line flex containers |
+| flex-wrap       | nowrap    | flex containers            |
+| flex-basis      | auto      | flex items                 |
+| flex-grow       | 0         | flex items                 |
+| flex-shrink     | 1         | flex items                 |
+```
+
+![image](https://user-images.githubusercontent.com/67459853/172854507-77c5601e-bd62-4643-9a8b-792acb2715ae.png)
+~~~
+```css
+.container {
+  display: grid;
+  grid-template-columns: [col-1] 1fr [col-2] 1fr [col-3] 1fr [col-4];
+  /* grid-template-columns: 1fr 1fr 1fr 과 같다. */
+  grid-template-rows: [row-1] 1fr [row-2] 1fr [row-3] 1fr [row-4];
+  /* grid-template-rows: 1fr 1fr 1fr 과 같다. */
+}
+```
+
+각각의 라인에 이름을 정해주고 이 이름을 각 아이템 요소의 `grid-column-start` , `grid-column-end` , `grid-row-start` , `grid-row-end` 속성에 지정해주면 된다.
+
+![](024.png)
+~~~
+
+![image](https://user-images.githubusercontent.com/67459853/172855673-53059414-da89-4269-b1a0-622e66ced27c.png)
+~~~
+## 5.1. flex-wrap: nowrap
+
+flex-wrap 속성 중 nowrap의 속성에 대해서 알아보자. flex-wrap는 작성자가 따로 설정하지 않는다면 기본값인 nowrap으로 설정된다. flex-wrap: nowrap을 사용하였을 때, 아래 그림과 같이 자식 요소(아이템)의 크기가 부모 요소(컨테이너)의 크기에 맞춰 일정 비율만큼 줄어드는 것을 확인할 수 있을 것이다.
+
+```editor
+<div data-mode="snippet" class="fg-editor css-flex">
+  <code data-hidden="true">
+    .container {
+      padding: 10px;
+      border: 3px solid var(--gray-8);
+      border-radius: 16px;
+    }
+  </code>
+  <code data-snippet="nowrap(기본값)" data-item="8">
+    .container {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+  </code>
+</div>
+```
+~~~
